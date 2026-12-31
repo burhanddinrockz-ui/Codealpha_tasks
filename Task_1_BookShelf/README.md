@@ -219,7 +219,7 @@ The checks verify the stated data-quality conditions. They do not independently 
 ## 9. Project Structure
 
 ```text
-CodeAlpha_BookShelf/
+Task_1_BookShelf/
 │
 ├── scraper.py
 ├── validate.py
@@ -246,8 +246,8 @@ The `.venv` virtual environment is created locally and excluded from version con
 Clone the repository:
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd CodeAlpha_BookShelf
+git clone https://github.com/burhanddinrockz-ui/Codealpha_tasks.git
+cd Codealpha_tasks/Task_1_BookShelf
 ```
 
 Create a Python virtual environment:

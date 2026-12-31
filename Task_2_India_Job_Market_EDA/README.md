@@ -48,49 +48,24 @@ The selection uses a case-insensitive regular expression matching the phrase `Da
 
 This is a title-based selection, not a filter requiring the source `role_category` to equal `Data Analyst`. Therefore, postings with related source categories may also be included.
 
-## 4. Technologies and Tools
-
-- **Python** — Data processing and analysis
-- **Pandas** — Data cleaning, transformation and aggregation
-- **Matplotlib** — Data visualisation
-- **Regular Expressions** — Text matching and salary processing
-- **CSV** — Data storage and exchange
-- **Git and GitHub** — Version control and project management
-
-## 5. Project Structure
+## 4. Project Structure
 
 ```text
-CodeAlpha_India_Job_Market_EDA/
-│
-├── data/
-│   ├── raw/
-│   │   └── indian_tech_jobs_2026.csv
-│   │
-│   └── processed/
-│       └── data_analyst_jobs_cleaned.csv
-│
-├── outputs/
-│   ├── figures/
-│   │   ├── 01_top_job_titles.png
-│   │   ├── 02_top_cities.png
-│   │   ├── 03_work_mode_distribution.png
-│   │   ├── 04_experience_distribution.png
-│   │   ├── 05_experience_histogram.png
-│   │   ├── 06_top_skills.png
-│   │   ├── 07_salary_distribution.png
-│   │   └── 08_salary_by_work_mode.png
-│   │
-│   ├── reports/
-│   │
-│   └── tables/
-│
+Task_2_India_Job_Market_EDA/
+├── README.md
 ├── clean_data.py
 ├── eda.py
 ├── requirements.txt
-└── README.md
+└── outputs/
+    ├── figures/
+    ├── reports/
+    │   └── REPORT.md
+    └── tables/
 ```
 
-## 6. Data Cleaning and Preparation
+**Note:** The `data/raw/` and `data/processed/` directories are local working directories intentionally excluded from the public GitHub repository. Obtain an authorised source dataset separately. The processed dataset is generated locally by running the cleaning pipeline.
+
+## 5. Data Cleaning and Preparation
 
 The cleaning pipeline was implemented in `clean_data.py`.
 
@@ -122,6 +97,7 @@ Invalid experience ranges were excluded from experience analysis.
 Salary values were standardised into annual lakhs per annum (LPA).
 
 The parser handles:
+
 - Annual salary ranges expressed in lakhs.
 - Annual salary ranges expressed in rupees.
 - Mixed rupee and lakh ranges.
@@ -142,13 +118,11 @@ The resulting salary classifications were:
 
 A zero advertised lower bound was retained when the salary range was otherwise valid. Unpaid postings were not treated as zero-paid salary observations.
 
-## 7. Exploratory Data Analysis
+## 6. Exploratory Data Analysis
 
 The exploratory analysis is implemented in `eda.py`.
 
-### 7.1 Job Title Distribution
-
-The most frequent exact job-title labels were:
+### 6.1 Job Title Distribution
 
 | Job Title | Postings |
 |---|---:|
@@ -162,9 +136,7 @@ The standard Data Analyst title was the most frequent exact label.
 
 These counts are based on exact title text, not a fully standardised seniority classification.
 
-### 7.2 Geographic Distribution
-
-The most frequently mentioned recognised cities were:
+### 6.2 Geographic Distribution
 
 | City | Unique Postings |
 |---|---:|
@@ -185,7 +157,7 @@ Bangalore recorded the highest number of recognised city mentions, followed by P
 
 Unclassified location segments are retained in a separate audit table rather than being assigned to cities without a defined mapping.
 
-### 7.3 Work-Mode Distribution
+### 6.3 Work-Mode Distribution
 
 | Work Mode | Postings | Percentage |
 |---|---:|---:|
@@ -197,7 +169,7 @@ On-site postings represented the largest share of the selected dataset.
 
 These figures describe the work-mode labels in this particular snapshot and should not be generalised to all Indian employers.
 
-### 7.4 Experience Requirements
+### 6.4 Experience Requirements
 
 Experience requirements were grouped using the midpoint of each valid advertised experience range.
 
@@ -213,11 +185,9 @@ The largest experience group was more than 5 to 8 years, with 336 postings.
 
 Using the midpoint is an analytical simplification and does not imply that employers specified one exact experience requirement.
 
-### 7.5 Technical Skill Demand
+### 6.5 Technical Skill Demand
 
 A curated taxonomy containing 22 technical skill categories was applied to the available skill descriptions.
-
-The most frequently recognised skills were:
 
 | Technical Skill | Postings | Percentage |
 |---|---:|---:|
@@ -240,7 +210,7 @@ The taxonomy combines defined aliases and excludes generic description terms suc
 
 Of the 981 postings with available skill descriptions, 818 contained at least one recognised taxonomy category.
 
-### 7.6 Advertised Salary Analysis
+### 6.6 Advertised Salary Analysis
 
 Only 126 postings had valid paid salary information.
 
@@ -270,7 +240,7 @@ These results are descriptive comparisons only. The remote category has only sev
 
 Therefore, these figures do not establish that one work mode pays more than another.
 
-## 8. Generated Visualisations
+## 7. Generated Visualisations
 
 The project generates eight Matplotlib visualisations:
 
@@ -290,6 +260,7 @@ All charts are stored in `outputs/figures/`.
 ### Generated Analysis Tables
 
 The analysis also exports CSV tables covering:
+
 - Analysis summary
 - Top job titles
 - Top cities
@@ -306,7 +277,7 @@ The analysis also exports CSV tables covering:
 
 The cleaning pipeline additionally generates `cleaning_summary.csv` and `duplicate_url_audit.csv`.
 
-## 9. How to Run the Project
+## 8. How to Run the Project
 
 ### Prerequisites
 
@@ -316,8 +287,8 @@ The cleaning pipeline additionally generates `cleaning_summary.csv` and `duplica
 ### Step 1: Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd CodeAlpha_India_Job_Market_EDA
+git clone https://github.com/burhanddinrockz-ui/Codealpha_tasks.git
+cd Codealpha_tasks/Task_2_India_Job_Market_EDA
 ```
 
 ### Step 2: Create and activate a virtual environment
@@ -344,13 +315,19 @@ pip install -r requirements.txt
 
 ### Step 4: Prepare the source dataset
 
-Place the original CSV at:
+Create the local raw-data directory:
 
-```text
-data/raw/indian_tech_jobs_2026.csv
+```bash
+mkdir -p data/raw
 ```
 
-Check the applicable data licence and redistribution conditions before publishing the source or processed data.
+Obtain an authorised copy of the original dataset and place it at:
+
+`data/raw/indian_tech_jobs_2026.csv`
+
+The `data/raw/` and `data/processed/` directories are local working directories excluded from the public GitHub repository through `.gitignore`.
+
+The cleaned dataset is generated locally when you run the cleaning pipeline. Check the applicable dataset licence and redistribution conditions before sharing any data.
 
 ### Step 5: Run data cleaning
 
@@ -368,7 +345,7 @@ python eda.py
 
 This generates the analysis tables and eight visualisations.
 
-## 10. Limitations
+## 9. Limitations
 
 - The dataset is a single-source historical snapshot recorded on June 10, 2025.
 - It does not represent every job platform, employer or city in India.
@@ -381,7 +358,7 @@ This generates the analysis tables and eight visualisations.
 - Skill frequencies depend on the curated taxonomy and the quality of the source descriptions.
 - The analysis is descriptive and does not establish causal relationships.
 
-## 11. Data Usage and Reproducibility
+## 10. Data Usage and Reproducibility
 
 The original and processed datasets should only be redistributed when permitted by the applicable source licence and terms.
 
@@ -396,7 +373,7 @@ python eda.py
 
 The project uses reproducible Python scripts rather than relying exclusively on manually prepared analysis tables.
 
-## 12. Conclusion
+## 11. Conclusion
 
 This project provides a structured exploratory analysis of Data Analyst-title job postings in the available historical Naukri.com snapshot.
 

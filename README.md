@@ -1,10 +1,10 @@
 # CodeAlpha Internship Projects
 
-A collection of Python development and data analytics projects completed as part of the **CodeAlpha Internship**.
+A portfolio of Python development and data analytics projects completed as part of the **CodeAlpha Internship**.
 
-This repository brings together independent projects involving web scraping, data collection, data cleaning, exploratory data analysis and data visualisation.
+This repository contains two independent projects covering web scraping, data collection, data cleaning, exploratory data analysis and data visualisation.
 
-Each project is maintained in its own directory with separate documentation, source code and outputs.
+Each project has its own source code, dependencies, documentation and outputs.
 
 ---
 
@@ -12,7 +12,7 @@ Each project is maintained in its own directory with separate documentation, sou
 
 ### 01. BookShelf — Web Scraping and Data Collection
 
-<text>Python · Web Scraping · Data Processing · CSV</text>
+**Python · Web Scraping · Data Processing · CSV**
 
 A Python-based web scraping project focused on collecting, organising and processing book-related data.
 
@@ -25,7 +25,7 @@ A Python-based web scraping project focused on collecting, organising and proces
 
 **Technologies:** Python, web scraping, CSV processing.
 
-**Explore the project:** [Task 1 — BookShelf](Task_1_BookShelf/)
+**Project:** [Task 1 — BookShelf](Task_1_BookShelf/)
 
 **Documentation:** [BookShelf README](Task_1_BookShelf/README.md)
 
@@ -33,14 +33,16 @@ A Python-based web scraping project focused on collecting, organising and proces
 
 ### 02. India Tech Job Market — Exploratory Data Analysis
 
-<text>Python · Pandas · Matplotlib · Data Analytics</text>
+**Python · Pandas · Matplotlib · Data Analytics**
 
 An exploratory data analysis project investigating Data Analyst job postings in India.
 
 The analysis examines job-title patterns, geographic distribution, work arrangements, experience requirements, advertised salaries and technical skills.
 
-**Dataset snapshot:** 10 June 2025<br>
-**Unique postings analysed:** 1,009<br>
+**Dataset snapshot:** 10 June 2025
+
+**Unique postings analysed:** 1,009
+
 **Recorded source:** Naukri.com
 
 **Key findings:**
@@ -58,7 +60,7 @@ The analysis examines job-title patterns, geographic distribution, work arrangem
 
 **Technologies:** Python, Pandas, Matplotlib, Regular Expressions.
 
-**Explore the project:** [Task 2 — India Job Market EDA](Task_2_India_Job_Market_EDA/)
+**Project:** [Task 2 — India Job Market EDA](Task_2_India_Job_Market_EDA/)
 
 **Documentation:** [EDA README](Task_2_India_Job_Market_EDA/README.md)
 
@@ -98,14 +100,15 @@ Codealpha_tasks/
 │   ├── category_summary.py
 │   ├── filter_books.py
 │   ├── validate.py
-│   └── other project files
+│   ├── validate_category_data.py
+│   ├── requirements.txt
+│   └── CSV output files
 │
 └── Task_2_India_Job_Market_EDA/
     ├── README.md
     ├── clean_data.py
     ├── eda.py
     ├── requirements.txt
-    │
     └── outputs/
         ├── figures/
         ├── tables/
@@ -113,7 +116,7 @@ Codealpha_tasks/
             └── REPORT.md
 ```
 
-Each project is independently organised and maintains its own README and dependencies.
+Each project is independently organised and maintains its own documentation and dependencies.
 
 ---
 
@@ -129,20 +132,29 @@ Each project is independently organised and maintains its own README and depende
 | Quality assurance | Data Validation |
 | Version control | Git, GitHub |
 
+---
+
 ## Running the Projects
 
 Each project has its own setup instructions and dependency requirements.
 
-**BookShelf**
+### BookShelf
 
-Refer to [Task 1 documentation](Task_1_BookShelf/README.md).
+Refer to the [Task 1 documentation](Task_1_BookShelf/README.md) for installation and execution instructions.
 
-**India Job Market EDA**
+### India Job Market EDA
 
 Navigate to the project directory:
 
 ```bash
 cd Task_2_India_Job_Market_EDA
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
 ```
 
 Install dependencies:
@@ -167,7 +179,9 @@ Run the exploratory analysis:
 python eda.py
 ```
 
-Refer to the individual project README files for complete instructions.
+Refer to the [Task 2 README](Task_2_India_Job_Market_EDA/README.md) for complete instructions.
+
+---
 
 ## Data and Reproducibility
 
@@ -175,10 +189,14 @@ The original and processed India job-market datasets are not included in this re
 
 The analysis outputs, Python scripts and documentation are maintained in the project directory.
 
+---
+
 ## About This Repository
 
-**Organisation:** CodeAlpha Internship<br>
-**Focus:** Python Development and Data Analytics<br>
+**Organisation:** CodeAlpha Internship
+
+**Focus:** Python Development and Data Analytics
+
 **Projects included:** BookShelf and India Tech Job Market EDA
 
 This repository is organised to keep projects independent, documented, reproducible and easy to review.
