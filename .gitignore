@@ -3,3 +3,13 @@ venv/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Ignore nested project environments and caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+
+# Keep private/source datasets out of GitHub
+/Task_2_India_Job_Market_EDA/data/raw/
+/Task_2_India_Job_Market_EDA/data/processed/

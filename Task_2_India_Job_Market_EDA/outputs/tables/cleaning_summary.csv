@@ -1,0 +1,15 @@
+Metric,Value
+Original records,23201
+Data Analyst-title matches,1112
+Missing URL records,0
+Unique valid URLs,1009
+Repeated URL groups,55
+Excess repeated records,103
+Final cleaned records,1009
+Posting date conflicts,1
+Valid experience records,1007
+Invalid experience records,2
+Salary disclosure flags,152
+Valid salary records,126
+Available skill records,981
+Source category matches,605

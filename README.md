@@ -1,373 +1,184 @@
+# CodeAlpha Internship Projects
 
-# BookShelf – Category-Aware Web Scraping System
+A collection of Python development and data analytics projects completed as part of the **CodeAlpha Internship**.
 
-A Python-based web scraping project that collects book information from a multi-page online catalogue, organizes the extracted records into structured datasets, and supports category-based filtering.
+This repository brings together independent projects involving web scraping, data collection, data cleaning, exploratory data analysis and data visualisation.
 
-Developed as part of the CodeAlpha Data Analytics Internship.
+Each project is maintained in its own directory with separate documentation, source code and outputs.
 
 ---
 
-## 1. Overview
+## Projects
 
-BookShelf is a web scraping and data extraction project built using Python.
+### 01. BookShelf — Web Scraping and Data Collection
 
-The project uses [Books to Scrape](https://books.toscrape.com/), a fictional bookstore website designed for practicing web scraping.
+<text>Python · Web Scraping · Data Processing · CSV</text>
 
-The scraper retrieves book listings from the website, extracts relevant product information, and stores the results in CSV format.
+A Python-based web scraping project focused on collecting, organising and processing book-related data.
 
-The category-aware version extends this functionality by discovering category links from the website, collecting books under their respective categories, and allowing users to filter the resulting dataset.
-The project focuses on three main operations:
+**Key components:**
+- Automated book data extraction.
+- Category-based scraping.
+- Book filtering and data processing.
+- Category-level summaries.
+- Data validation and quality checks.
 
-- Collecting structured information from HTML pages.
-- Organizing and validating the extracted data.
-- Retrieving records based on user-selected categories.
+**Technologies:** Python, web scraping, CSV processing.
 
-## 2. Project Objectives
+**Explore the project:** [Task 1 — BookShelf](Task_1_BookShelf/)
 
-The objectives of BookShelf are to:
+**Documentation:** [BookShelf README](Task_1_BookShelf/README.md)
 
-- Retrieve webpage content using HTTP requests.
-- Parse HTML and identify relevant elements using CSS selectors.
-- Extract structured book information.
-- Navigate multiple catalogue pages using dynamic pagination.
-- Discover category links automatically.
-- Associate extracted books with their respective categories.
-- Generate category-level summary statistics.
-- Filter collected records based on user input.
-- Export datasets into reusable CSV files.
-- Validate the consistency and quality of generated datasets.
+---
 
-## 3. Data Source
+### 02. India Tech Job Market — Exploratory Data Analysis
 
-**Website:** https://books.toscrape.com/
+<text>Python · Pandas · Matplotlib · Data Analytics</text>
 
-Books to Scrape is a fictional online bookstore specifically created for web scraping practice.
+An exploratory data analysis project investigating Data Analyst job postings in India.
 
-The website contains approximately 1,000 book listings organized across multiple catalogue pages and categories.
+The analysis examines job-title patterns, geographic distribution, work arrangements, experience requirements, advertised salaries and technical skills.
 
-**Data interpretation note:**
+**Dataset snapshot:** 10 June 2025<br>
+**Unique postings analysed:** 1,009<br>
+**Recorded source:** Naukri.com
 
-The prices and star ratings displayed on this website are sample values. They should not be interpreted as actual commercial prices, genuine customer reviews, or real bookstore performance data.
+**Key findings:**
 
-The collected information is used to demonstrate web scraping, data extraction, data organization, and filtering techniques.
+| Analysis | Finding |
+|---|---:|
+| Leading city | Bangalore — 327 postings |
+| On-site postings | 820 (81.27%) |
+| Most requested skill | SQL — 287 postings |
+| Second most requested skill | Power BI — 251 postings |
+| Third most requested skill | Python — 185 postings |
+| Median advertised salary midpoint | ₹8 LPA* |
 
-## 4. Technologies Used
+*Salary midpoint is calculated using 126 postings with valid paid salary information, not the entire dataset.*
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| Requests | Sending HTTP requests and retrieving webpage content |
-| BeautifulSoup | Parsing HTML and extracting information |
-| Pandas | Organizing, manipulating, and exporting data |
-| Regular Expressions | Extracting numerical price values |
-| NumPy | Supporting numerical validation |
-| CSV | Storing structured datasets |
+**Technologies:** Python, Pandas, Matplotlib, Regular Expressions.
 
-## 5. System Functionality
+**Explore the project:** [Task 2 — India Job Market EDA](Task_2_India_Job_Market_EDA/)
 
-### 5.1 Catalogue Scraping
+**Documentation:** [EDA README](Task_2_India_Job_Market_EDA/README.md)
 
-The original scraper retrieves book listings from the website's catalogue pages.
+**Detailed analysis:** [Exploratory Data Analysis Report](Task_2_India_Job_Market_EDA/outputs/reports/REPORT.md)
 
-It extracts the following fields:
+---
 
-- Book title
-- Price in GBP
-- Star rating
-- Availability status
-- Product URL
+## Project Previews
 
-The extracted records are organized into a Pandas DataFrame and exported as a CSV file.
+### India Tech Job Market EDA
 
-### 5.2 Dynamic Pagination
+**Geographic distribution**
 
-The scraper identifies the next-page link from the webpage rather than relying on a predefined number of pages.
+![Top cities](Task_2_India_Job_Market_EDA/outputs/figures/02_top_cities.png)
 
-It continues requesting subsequent pages until no next-page link is available.
+**Technical skill demand**
 
-This makes the pagination logic less dependent on a fixed catalogue size.
+![Technical skills](Task_2_India_Job_Market_EDA/outputs/figures/06_top_skills.png)
 
-### 5.3 Automatic Category Discovery
+**Work-mode distribution**
 
-The category scraper examines the website's category navigation and extracts the available category names and their corresponding URLs.
+![Work mode](Task_2_India_Job_Market_EDA/outputs/figures/03_work_mode_distribution.png)
 
-It then visits the category pages and collects the book information available under each category.
+---
 
-The category name is stored alongside every collected book record.
-
-Category labels are retained as provided by the website rather than manually reclassified.
-
-### 5.4 Category-Based Filtering
-
-The filtering program reads the generated category dataset and displays the available category names.
-
-The user enters a category name, such as:
-
-- Fiction
-- Mystery
-- Nonfiction
-- Travel
-- Fantasy
-
-The program matches the input against the available categories, selects the corresponding records, and exports them into a separate CSV file.
-
-For example, selecting `Fiction` generates:
-
-`fiction_books.csv`
-
-This filtering operation uses the locally collected dataset; it does not perform a new live search on the website.
-
-### 5.5 Category-Level Summary
-
-The category summary program groups book records by category and calculates:
-
-- Number of unique books
-- Average book price
-- Median book price
-- Average displayed star rating
-
-The results are sorted by book count and exported into:
-
-`category_summary.csv`
-
-These calculations describe the practice catalogue and are not indicators of actual market demand or customer preferences.
-
-## 6. Data Collection and Processing Workflow
-
-The project follows this workflow:
-
-1. Send an HTTP request to retrieve a webpage.
-2. Parse the returned HTML using BeautifulSoup.
-3. Identify book listings using CSS selectors.
-4. Extract product attributes from each listing.
-5. Follow the website's next-page navigation.
-6. Discover available categories from the navigation menu.
-7. Collect book records from category pages.
-8. Organize the records using Pandas DataFrames.
-9. Remove duplicate product URLs.
-10. Export the collected data into CSV files.
-11. Generate category-level statistics.
-12. Validate the generated datasets.
-
-## 7. Dataset Structure
-
-### Original Catalogue Dataset
-
-File: `books.csv`
-
-| Column | Description |
-|---|---|
-| title | Name of the book |
-| price_gbp | Displayed book price in GBP |
-| rating | Displayed star rating, represented numerically from 1 to 5 |
-| availability | Displayed stock availability |
-| product_url | URL of the individual book page |
-
-### Category Dataset
-
-File: `books_by_category.csv`
-
-Contains all the fields from the original catalogue dataset, along with:
-
-| Column | Description |
-|---|---|
-| category | Category associated with the book listing |
-
-### Filtered Dataset
-
-Example file: `fiction_books.csv`
-
-Contains the book records matching the category selected by the user.
-
-### Category Summary
-
-File: `category_summary.csv`
-
-Contains the following aggregated information:
-
-| Column | Description |
-|---|---|
-| category | Category name |
-| book_count | Number of unique book URLs |
-| average_price_gbp | Average displayed price |
-| median_price_gbp | Median displayed price |
-| average_rating | Average displayed star rating |
-
-## 8. Data Validation
-
-The project uses separate validation scripts to check the generated datasets.
-
-The independent category-data validation script performs 13 checks covering:
-
-- Original dataset record count.
-- Category dataset record count.
-- Uniqueness of product URLs.
-- Consistency between the original and category datasets.
-- Missing required values.
-- Positive price values.
-- Valid ratings between 1 and 5.
-- Category-level book counts.
-- Total records represented in the summary.
-- Accuracy of calculated category averages.
-- Correct category assignment in filtered output.
-- Completeness of the Fiction dataset.
-
-**Recorded validation result during development: 13/13 checks passed.**
-
-The checks verify the stated data-quality conditions. They do not independently establish that every value extracted from the website is semantically correct.
-
-## 9. Project Structure
+## Repository Structure
 
 ```text
-CodeAlpha_BookShelf/
+Codealpha_tasks/
 │
-├── scraper.py
-├── validate.py
-│
-├── category_scraper.py
-├── filter_books.py
-├── category_summary.py
-├── validate_category_data.py
-│
-├── books.csv
-├── books_by_category.csv
-├── fiction_books.csv
-├── category_summary.csv
-│
-├── requirements.txt
 ├── README.md
-└── .gitignore
+│
+├── Task_1_BookShelf/
+│   ├── README.md
+│   ├── scraper.py
+│   ├── category_scraper.py
+│   ├── category_summary.py
+│   ├── filter_books.py
+│   ├── validate.py
+│   └── other project files
+│
+└── Task_2_India_Job_Market_EDA/
+    ├── README.md
+    ├── clean_data.py
+    ├── eda.py
+    ├── requirements.txt
+    │
+    └── outputs/
+        ├── figures/
+        ├── tables/
+        └── reports/
+            └── REPORT.md
 ```
 
-The `.venv` virtual environment is created locally and excluded from version control.
-
-## 10. Installation and Setup
-
-Clone the repository:
-
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd CodeAlpha_BookShelf
-```
-
-Create a Python virtual environment:
-
-```bash
-python3 -m venv .venv
-```
-
-Activate the environment on macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Install the required libraries:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## 11. Running the Programs
-
-### Run the Original Catalogue Scraper
-
-```bash
-python scraper.py
-```
-
-Output:
-
-`books.csv`
-
-### Validate the Original Dataset
-
-```bash
-python validate.py
-```
-
-### Run the Category-Aware Scraper
-
-```bash
-python category_scraper.py
-```
-
-Output:
-
-`books_by_category.csv`
-
-### Filter Books by Category
-
-```bash
-python filter_books.py
-```
-
-Enter the desired category when prompted.
-
-Example:
-
-```text
-Enter the category you want: Fiction
-```
-
-Output:
-
-`fiction_books.csv`
-
-The generated filename is based on the selected category.
-
-### Generate Category Summary
-
-```bash
-python category_summary.py
-```
-
-Output:
-
-`category_summary.csv`
-
-### Run Independent Dataset Validation
-
-```bash
-python validate_category_data.py
-```
-
-This checks the consistency of the original dataset, category dataset, category summary, and filtered output.
-
-## 12. Limitations
-
-- The scraper depends on the website's existing HTML structure and CSS selectors.
-- Changes to the website may require corresponding code updates.
-- The project uses a fictional practice catalogue rather than a commercial bookstore.
-- Displayed prices and ratings are sample information.
-- The scraper does not provide live inventory monitoring or commercial price tracking.
-- The category filter operates on the locally collected CSV dataset.
-- The project includes basic HTTP timeout and status-code handling but does not implement a full retry and recovery mechanism for transient network failures.
-- Category labels are preserved from the source website and are not manually standardized.
-
-## 13. Learning Outcomes
-
-This project provided practical experience in:
-
-- Python-based web scraping.
-- HTTP requests and webpage retrieval.
-- HTML parsing and CSS selectors.
-- Dynamic pagination.
-- Category discovery and data extraction.
-- Data organization using Pandas.
-- Data filtering and aggregation.
-- CSV generation.
-- Duplicate detection and data validation.
-- Structuring and documenting a Python project.
-
-## 14. Acknowledgement
-
-Data source: [Books to Scrape](https://books.toscrape.com/)
-
-Developed as an educational project for the CodeAlpha Data Analytics Internship.
+Each project is independently organised and maintains its own README and dependencies.
 
 ---
 
-**Project:** BookShelf – Category-Aware Web Scraping System  
-**Domain:** Data Analytics  
-**Internship Task:** Web Scraping
+## Technologies and Skills
+
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Data manipulation | Pandas |
+| Data visualisation | Matplotlib |
+| Data collection | Web Scraping |
+| Data processing | CSV, Regular Expressions |
+| Quality assurance | Data Validation |
+| Version control | Git, GitHub |
+
+## Running the Projects
+
+Each project has its own setup instructions and dependency requirements.
+
+**BookShelf**
+
+Refer to [Task 1 documentation](Task_1_BookShelf/README.md).
+
+**India Job Market EDA**
+
+Navigate to the project directory:
+
+```bash
+cd Task_2_India_Job_Market_EDA
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Place an authorised copy of the source dataset at:
+
+`data/raw/indian_tech_jobs_2026.csv`
+
+Run the cleaning pipeline:
+
+```bash
+python clean_data.py
+```
+
+Run the exploratory analysis:
+
+```bash
+python eda.py
+```
+
+Refer to the individual project README files for complete instructions.
+
+## Data and Reproducibility
+
+The original and processed India job-market datasets are not included in this repository. The source dataset must be obtained separately, subject to the applicable licence and redistribution conditions.
+
+The analysis outputs, Python scripts and documentation are maintained in the project directory.
+
+## About This Repository
+
+**Organisation:** CodeAlpha Internship<br>
+**Focus:** Python Development and Data Analytics<br>
+**Projects included:** BookShelf and India Tech Job Market EDA
+
+This repository is organised to keep projects independent, documented, reproducible and easy to review.

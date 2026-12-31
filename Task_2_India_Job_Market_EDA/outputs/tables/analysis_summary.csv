@@ -1,0 +1,15 @@
+metric,value
+Analysis scope,Job titles containing the phrase Data Analyst
+Unique job postings analysed,1009
+Source records represented,1112
+Source scrape date(s),2025-06-10
+Data source(s),naukri.com
+Records with paid salary information,126
+Records marked unpaid,26
+Records with undisclosed salary,857
+Records with valid experience information,1007
+Records with available skills,981
+Records with at least one recognized city,932
+Records with a work mode value,1009
+Median advertised salary midpoint (LPA),8.0
+Mean advertised salary midpoint (LPA),10.3
